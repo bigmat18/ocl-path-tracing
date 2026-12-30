@@ -12,11 +12,13 @@ set(SOURCE_DIR   ${CMAKE_CURRENT_SOURCE_DIR}/source)
 
 list(APPEND CMAKE_PREFIX_PATH
     ${EXTERNAL_DIR}/cpp-core-utils
+    ${EXTERNAL_DIR}/bigmath
     ${EXTERNAL_DIR}/etu-opengl
     ${EXTERNAL_DIR}/opencl
 )
 
 find_package(cpp-core-utils CONFIG REQUIRED)
+find_package(bigmath CONFIG REQUIRED)
 find_package(etu-opengl CONFIG REQUIRED)
 find_package(OpenCL REQUIRED)
 
@@ -54,6 +56,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
     cpp-core-utils::cpp-core-utils
+    bigmath::bigmath
     etu-opengl::etu-opengl
     OpenCL::OpenCL
 )

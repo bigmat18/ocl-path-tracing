@@ -9,11 +9,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
     };
+    bigmath = {
+        url = "github:bigmat18/bigmath";
+        inputs.nixpkgs.follows = "nixpkgs";
+        inputs.flake-utils.follows = "flake-utils";
+        inputs.cpp-core-utils.follows = "cpp-core-utils";
+    };
     etu-opengl = {
-      url = "github:bigmat18/etu-opengl";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.cpp-core-utils.follows = "cpp-core-utils";
+        url = "github:bigmat18/etu-opengl";
+        inputs.nixpkgs.follows = "nixpkgs";
+        inputs.flake-utils.follows = "flake-utils";
+        inputs.cpp-core-utils.follows = "cpp-core-utils";
+        inputs.bigmath.follows = "bigmath";
     };
     opencl-intercept-layer = {
       url = "github:intel/opencl-intercept-layer";
@@ -27,6 +34,7 @@
       nixpkgs,
       flake-utils,
       cpp-core-utils,
+      bigmath,
       etu-opengl,
       opencl-intercept-layer,
     }:
@@ -45,6 +53,7 @@
             overlays = [ ];
           };
           coreUtils = cpp-core-utils.packages.${system}.default;
+          mathUtils = bigmath.packages.${system}.default;
           etuOpengl = etu-opengl.packages.${system}.default;
 
           openclInterceptLayer = pkgs.stdenv.mkDerivation {
@@ -74,6 +83,7 @@
 
             buildInputs = [
               coreUtils
+              mathUtils 
               etuOpengl
               pkgs.ocl-icd
               pkgs.opencl-headers
@@ -83,6 +93,7 @@
             shellHook = ''
               mkdir -p external
               ln -sfn "${coreUtils}" external/cpp-core-utils
+              ln -sfn "${mathUtils}" external/bigmath
               ln -sfn "${etuOpengl}" external/etu-opengl
               ln -sfn "${pkgs.ocl-icd}" external/opencl
               ln -sfn "${pkgs.opencl-headers}" external/opencl-headers
